@@ -1,0 +1,21 @@
+<div class="layout-wrapper">
+  <section class="hero-section">
+    <h2 class="hero-title">Produtos</h2>
+    <p class="hero-subtitle">Escolha o modelo desejado</p>
+  </section>
+</div>
+
+<section class="produtos-destaque">
+  <div class="container">
+    <div class="produtos-destaque-grid">
+      <a
+        *ngFor="let product of products"
+        [routerLink]="['/produto', product.id]"
+        class="destaque-card"
+      >
+        <img [src]="product.image" [alt]="product.name" class="destaque-img" />
+        <h3 class="destaque-nome">{{ product.name }}</h3>
+      </a>
+    </div>
+  </div>
+</section>

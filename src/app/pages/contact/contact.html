@@ -1,0 +1,31 @@
+<div class="layout-wrapper">
+  <section class="hero-section">
+    <h2 class="hero-title">Contato</h2>
+    <p class="hero-subtitle">Fale com a NAC Reparos</p>
+  </section>
+</div>
+
+<section class="contato-page">
+  <div class="container contato-grid">
+    <div class="contato-card">
+      <h3>WhatsApp</h3>
+      <p>Resposta rápida para pedidos e dúvidas.</p>
+      <a
+        [href]="whatsappLink"
+        class="hero-contato-button"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Abrir WhatsApp
+      </a>
+    </div>
+
+    <div class="contato-card">
+      <h3>E-mail</h3>
+      <p>Envie detalhes técnicos ou pedidos maiores.</p>
+      <a [href]="'mailto:' + contactEmail" class="link-voltar">
+        {{ contactEmail }}
+      </a>
+    </div>
+  </div>
+</section>

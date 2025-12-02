@@ -1,0 +1,56 @@
+<ng-container *ngIf="product; else notFound">
+  <div class="layout-wrapper">
+    <section class="hero-section">
+      <h2 class="hero-title">{{ product.heroTitle }}</h2>
+      <p class="hero-subtitle">
+        {{ product.heroSubtitle }}
+      </p>
+      <a routerLink="/" class="hero-button hero-back">Voltar para o início</a>
+    </section>
+  </div>
+
+  <section class="produto-detalhe">
+    <div class="produto-container">
+      <img
+        [src]="product.image"
+        [alt]="product.name"
+        class="produto-detalhe-img"
+      />
+
+      <div class="produto-info">
+        <h2 class="produto-nome">{{ product.name }}</h2>
+
+        <p class="produto-descricao">
+          {{ product.description }}
+        </p>
+
+        <h3 class="produto-subtitulo">Especificações Técnicas</h3>
+
+        <ul class="produto-lista">
+          <li *ngFor="let spec of product.specs">{{ spec }}</li>
+          <li>{{ product.minQuantity }}</li>
+        </ul>
+
+        <div class="produto-actions">
+          <a
+            [href]="whatsappLink"
+            class="btn-consultar-reparo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consulte seu reparo
+          </a>
+
+          <a routerLink="/produtos" class="link-voltar">Voltar para produtos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>Produto não encontrado</h2>
+    <a routerLink="/produtos" class="hero-button">Ver produtos</a>
+  </div>
+</ng-template>

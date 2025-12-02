@@ -1,0 +1,56 @@
+<div class="layout-wrapper">
+  <section class="hero-section">
+    <h2 class="hero-title">Consultas de Reparos</h2>
+    <p class="hero-subtitle">
+      Qualidade e tecnologia em reparos de drivers, tweeters e alto-falantes.
+    </p>
+    <a routerLink="/produtos" class="hero-button">Ver linha de produtos</a>
+  </section>
+</div>
+
+<section class="produtos-destaque">
+  <div class="container">
+    <h2 class="destaque-titulo">Produtos em Destaque</h2>
+    <p class="destaque-subtitulo">Principais modelos disponíveis</p>
+
+    <div class="produtos-destaque-grid">
+      <a
+        *ngFor="let product of featuredProducts"
+        [routerLink]="['/produto', product.id]"
+        class="destaque-card"
+      >
+        <img [src]="product.image" [alt]="product.name" class="destaque-img" />
+        <h3 class="destaque-nome">{{ product.name }}</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hero-contato-final">
+  <div class="hero-contato-container">
+    <h2 class="hero-contato-title">Fale com a NAC Reparos</h2>
+
+    <p class="hero-contato-subtitle">
+      Estamos prontos para atender você pelo WhatsApp ou E-mail.
+    </p>
+
+    <div class="contato-info-box">
+      <p class="contato-item"><strong>WhatsApp:</strong> (73) 9 9999-9999</p>
+      <p class="contato-item"><strong>E-mail:</strong> nacreparos@gmail.com</p>
+    </div>
+
+    <a
+      [href]="whatsappLink"
+      class="hero-contato-button"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Chamar no WhatsApp
+    </a>
+
+    <h2 class="consultar-reparo-title">Consulte seu reparo</h2>
+    <p class="consultar-reparo-subtitle">
+      Selecione o modelo ou envie uma mensagem diretamente no WhatsApp.
+    </p>
+  </div>
+</section>
